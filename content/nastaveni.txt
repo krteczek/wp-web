@@ -1,0 +1,29 @@
+Tento web má být reprodukovatelný. Nestačí vidět článek a jeho zdrojový text v Texy; musíte také vědět, s jakým nastavením se článek vykreslil. Jinak byste doma nastavili Texy jinak a divili se, že výsledek nesedí.
+
+Proto je na této stránce konfigurace, se kterou web právě běží. Není to ručně psaný opis, který by časem začal lhát. Hodnoty se čtou živě z běžící instalace přes veřejné API WP Texy!, takže co vidíte, to skutečně platí.
+
+### Co tu najdete
+
+- verze WordPressu, PHP, WP Texy!, WP Texyla a přibalené Texy,
+- aktivní téma webu,
+- nastavení WP Texy!: pro které typy obsahu Texy platí, zda jsou zapnuté komentáře a popisy termínů, nejvyšší úroveň nadpisů, typografie, dělení slov a délka úryvku,
+- profily guest, author a trusted, tedy co který profil smí,
+- téma a jazyk editoru WP Texyla.
+
+Hodnoty jsou uvedené pod stejnými názvy, jaké uvidíte v administraci WordPressu v *Nastavení → WP Texy!*, aby šly nastavit jedna ku jedné.
+
+### Totéž strojově
+
+Stejná konfigurace je k dispozici i jako "JSON soubor ke stažení":/nastaveni.json, generovaný ze stejného zdroje jako tato stránka. Hodí se na porovnání s vlastní instalací bez opisování.
+
+### Jak reprodukovat článek
+
+1) Vezměte zdrojový text článku v Texy, odkaz na něj je u každého článku o pluginech.
+2) Nastavte si WP Texy! podle hodnot na této stránce, nebo si je porovnejte s JSON souborem.
+3) Vložte zdroj do příspěvku jako autor se stejným profilem, jaký má článek uvedený u sebe.
+
+Výsledek má být tentýž jako tady. Když nebude, je to chyba, kterou chceme vědět, ne vlastnost, kterou bychom schovávali.
+
+### Co tu naopak není
+
+Žádné cesty na serveru, klíče ani provozní údaje. Nastavení Texy není tajemství a patří ven, zbytek instalace nikoho nezajímá. Vypisuje se jen předem daný seznam polí.

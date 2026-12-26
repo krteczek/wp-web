@@ -1,0 +1,20 @@
+Tento web běží na WordPressu a je napsaný v "Texy!":https://texy.deegee.dev. Ne jako ukázka na obrázku, ale doopravdy: články, které právě čtete, prošly přes plugin **WP Texy!** a byly napsané v editoru **WP Texyla**. Oba pluginy si tu můžete prohlédnout v provozu.
+
+### Dva pluginy, každý dělá jednu věc
+
+- **"WP Texy!":/wp-texy/** je motor. Bere Texy zdroj, drží bezpečnostní politiku a vykresluje HTML.
+- **"WP Texyla":/wp-texyla/** je editor. Dává autorům i návštěvníkům v komentářích lištu a živý náhled, přesně podle toho, co jim politika dovolí.
+
+WP Texyla sama o sobě nic nevykresluje a WP Texy! zase nepotřebuje žádný editor. Dohromady dávají psaní v Texy přímo ve WordPressu, bez bloků a bez HTML polévky v databázi.
+
+### Podívejte se pod pokličku
+
+U článků o pluginech je k dispozici jejich zdrojový text v Texy, přesně tak, jak je uložený. A na stránce "Nastavení":/nastaveni/ najdete konfiguraci, se kterou tento web běží, včetně JSON souboru ke stažení. Vezměte zdroj článku, nastavte si Texy stejně a dostanete tentýž výsledek. Žádné marketingové tvrzení bez důkazu.
+
+### Vyzkoušejte si to v komentářích
+
+Komentáře na tomto webu jsou zapnuté v Texy, i pro hosty bez účtu. Napište pod některý článek komentář s **tučným textem**, seznamem nebo blokem kódu a uvidíte guest profil naostro: co host smí, to se vykreslí, a co nesmí, to se bezpečně escapuje. Jak na to, ukazuje "ukázka syntaxe a komentářů":/ukazka-syntaxe-a-komentaru/.
+
+### Požadavky ve zkratce
+
+WordPress 7.x (minimálně 7.0) a PHP 8.4 nebo novější. Starší WordPress pluginy odmítnou, budoucí hlavní verze 8 také, dokud nebude výslovně podporovaná. Neudržujeme minulost, vyvíjíme pro aktuální WordPress.

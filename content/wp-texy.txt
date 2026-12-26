@@ -1,0 +1,47 @@
+WP Texy! umožňuje psát obsah WordPressu v syntaxi "Texy!":https://texy.deegee.dev 4. Zdroj v Texy se ukládá odděleně a HTML se z něj vykresluje až na výstupu, takže původní text se nikdy neztratí. Tento článek je napsaný přesně takhle.
+
+Aktuální verze je **0.2.0**. Plugin obsahuje Texy 4.0.1 a funguje i bez editorového pluginu; editorové integrace, jako je "WP Texyla":/wp-texyla/, používají jeho veřejné API.
+
+### Bezpečnost podle autora, ne podle návštěvníka
+
+Každý obsah se vykresluje podle toho, kdo ho napsal. Z oprávnění autora ve WordPressu se odvozují tři profily:
+
+- **guest** pro návštěvníky, typicky komentáře. Základní formátování, odkazy, všechny typy seznamů, citace a bloky kódu. Žádné nadpisy, tabulky, obrázky ani surové HTML.
+- **author** pro autory bez práva na nefiltrované HTML. Přidává nadpisy, tabulky, obrázky a další syntaxi, HTML hlídá KSES.
+- **trusted** pro uživatele s právem `unfiltered_html`. Téměř celá Texy, ale i tady platí politika URL a atributů.
+
+U každého příspěvku se ukládá snímek politiky, který práva může jen zužovat. Když autor práva ztratí, projeví se to okamžitě; starý snímek mu je nezachová. A když obsah uloží někdo s menšími právy, než má autor, snímek se zúží i podle něj.
+
+### Kde je zdroj a co se stane po vypnutí
+
+Texy zdroj žije v `post_content_filtered`, kam WordPress nikdy nesahá při výpisu. V `post_content` je bezpečné HTML vykreslené ze zdroje a prohnané přes `wp_kses_post()`, takže vyhledávání, RSS i úryvky fungují s pluginem i bez něj. Po deaktivaci pluginu WordPress prostě vypíše toto HTML. Nic nebezpečného se nestane.
+
+Za běhu pluginu se výstup vykresluje ze zdroje podle aktuální politiky a ukládá do cache podle otisku. Změna `post_content` zvenčí, třeba přes REST nebo WP-CLI, se přepíše HTML znovu vygenerovaným ze zdroje. Zdroj se zvenčí píše přes editor nebo REST pole `texy_source`, jehož čtení vyžaduje oprávnění `edit_post`.
+
+### Komentáře, popisy a RSS
+
+Po aktivaci běží Texy pro příspěvky a stránky, popisy termínů všech taxonomií, typografie a dělení slov. Komentáře jsou záměrně vypnuté a zapíná je majitel webu vědomě v nastavení, protože komentáře jsou obsah návštěvníků. Každá funkce se dá přepnout zvlášť.
+
+Po zapnutí komentářů mohou hosté psát i bloky kódu, třeba PHP nebo JavaScript. Kód se escapuje a nikdy nespouští, takže návštěvník může ukázat ukázku se značkou `<script>` a stránka zůstane v bezpečí. Guest zdroj delší než 16 KiB se místo vykreslení vypíše escapovaně jako prostý text.
+
+Na tomto webu jsou komentáře v Texy zapnuté. "Vyzkoušejte si je":/ukazka-syntaxe-a-komentaru/.
+
+### Instalace
+
+1) Nahrajte adresář `wp-texy` do `/wp-content/plugins/`, nebo nainstalujte vydaný ZIP přes *Pluginy → Přidat nový*.
+2) Aktivujte plugin na obrazovce *Pluginy*. Web musí běžet na WordPressu 7.x, minimálně 7.0, na PHP 8.4 nebo novějším a s rozšířením mbstring.
+3) V *Nastavení → WP Texy!* si jednotlivé funkce zapněte nebo vypněte podle potřeby, včetně komentářů.
+4) Pište obsah v syntaxi Texy. Blokový editor i TinyMCE plugin pro Texy typy obsahu vypíná, aby zdroj zůstal nedotčený. Ostatní typy obsahu si svůj editor nechávají.
+
+Vydaný ZIP už obsahuje produkční `vendor/`, Composer na serveru nepotřebujete.
+
+### API pro další pluginy
+
+WP Texy! vystavuje malé veřejné API: `wp_texy_policy()`, `wp_texy_effective_policy()`, `wp_texy_render()`, `wp_texy_source()` a `wp_texy_config()`. Editorová integrace z něj zjistí politiku příspěvku, efektivní politiku pro náhled podle ukládajícího uživatele i konfiguraci včetně toho, zda jsou zapnuté komentáře. Přesně na tomto API stojí WP Texyla a přesně z něj čerpá i stránka "Nastavení":/nastaveni/ tohoto webu.
+
+### Stažení a zdrojový kód
+
+- "Vydání na GitHubu":https://github.com/krteczek/wp-texy/releases
+- "Repozitář krteczek/wp-texy":https://github.com/krteczek/wp-texy
+
+Licence pluginu je GPLv2 nebo novější. Přibalená Texy! je dílo Davida Grudla pod licencí BSD-3-Clause.

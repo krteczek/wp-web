@@ -1,0 +1,37 @@
+WP Texyla přidává editor "Texyla":https://texyla.krteczek.cz do WordPressu, nad obsah, který zpracovává "WP Texy!":/wp-texy/. Autor dostane lištu s tlačítky a živý náhled, místo holé textarey. Tento článek byl napsaný přesně v tomto editoru.
+
+Aktuální verze je **0.1.0** a obsahuje runtime Texyly 2.0.0. Texy samotnou dodává WP Texy!, druhá kopie v balíčku není.
+
+### Jeden dělá motor, druhý editor
+
+WP Texy! dělá motor a bezpečnostní politiku. Texyla dělá editor a náhled. WP Texyla je jen propojuje jedním glue souborem přes veřejné API WP Texy!. Žádný vlastní render, žádná vlastní politika, žádný fork Texyly. Když se Texyla opraví nebo vylepší, sem se nová verze přesynchronizuje z konkrétního vydaného commitu a hlídá ji manifest.
+
+### Náhled, který nelže
+
+Konfigurace editoru vzniká na serveru z politiky příspěvku, zúžené podle právě přihlášeného uživatele. Náhled běží přes `admin-ajax.php` a nezměněný endpoint Texyly. Konfiguraci, kterou pošle klient, server zahazuje a nahrazuje vlastní, takže náhled ukazuje to, co se skutečně uloží a vykreslí, ne to, co si prohlížeč vymyslí.
+
+Limit náhledového požadavku je 160 KiB na celé tělo, stejně jako v samostatné Texyle.
+
+Bez aktivního WP Texy! nebo při nekompatibilní verzi jeho API editor nenastartuje a zůstane holá textarea. Selhání je bezpečné, ne tiché.
+
+### Editor i pro hosty v komentářích
+
+Když jsou ve WP Texy! zapnuté komentáře v Texy, objeví se editor i v komentářovém formuláři, včetně hostů bez účtu. Náhled hosta drží guest politiku, rate limit a strop délky guest textu. Host tak před odesláním vidí, co se z jeho komentáře stane, a nemůže si náhledem vynutit víc, než mu politika dovolí.
+
+Na tomto webu to funguje právě takhle. "Vyzkoušejte si komentář":/ukazka-syntaxe-a-komentaru/.
+
+### Instalace
+
+1) Nejdřív nainstalujte a aktivujte "WP Texy!":/wp-texy/, WP Texyla ho vyžaduje.
+2) Nahrajte adresář `wp-texyla` do `/wp-content/plugins/`, nebo nainstalujte vydaný ZIP přes *Pluginy → Přidat nový*.
+3) Aktivujte plugin na obrazovce *Pluginy*. Editor se zapne u příspěvků Texy typů obsahu, které jsou označené jako Texy, a u nových příspěvků.
+
+Požadavky jsou stejné jako u WP Texy!: WordPress 7.x, minimálně 7.0, a PHP 8.4 nebo novější.
+
+### Stažení a zdrojový kód
+
+- "Vydání na GitHubu":https://github.com/krteczek/wp-texyla/releases
+- "Repozitář krteczek/wp-texyla":https://github.com/krteczek/wp-texyla
+- "Samostatná Texyla":https://texyla.krteczek.cz
+
+Licence pluginu je GPLv2 nebo novější, překlopená Texyla si nese svou MIT licenci.

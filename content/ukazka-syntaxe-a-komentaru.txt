@@ -1,0 +1,48 @@
+Texy je čitelný i jako zdroj. Tohle je věta s **tučným textem**, *kurzívou*, ***tučnou kurzívou***, `inline kódem` a "odkazem na Texy":https://texy.deegee.dev. Zdroj této věty vypadá skoro stejně jako výsledek, jen s pár značkami navíc.
+
+### Seznamy a citace
+
+- odrážka
+- druhá **odrážka**
+  - vnořená odrážka
+
+1) první položka
+2) druhá položka
+
+> Citace vypadá takhle a pozná se i ve zdroji, podle zobáčku na začátku řádku.
+
+### Blok kódu
+
+Kód se escapuje a nikdy nespouští, takže ukázka může obsahovat i nebezpečné značky:
+
+```php
+<?php echo "<script>alert(1)</script>";
+```
+
+Ve zdroji článku je to ohraničený blok, výsledek je bezpečný `<pre>` s escapovaným obsahem. Třída `language-php` zůstává na výstupu pro případné zvýraznění syntaxe tématem.
+
+### Co smí host v komentáři
+
+Komentáře na tomto webu jsou zapnuté v Texy i pro hosty bez účtu a editor WP Texyla je i v komentářovém formuláři, s živým náhledem. Host píše pod guest profilem, tedy pod nejpřísnější politikou:
+
+- **tučné**, *kurzíva* a `inline kód`,
+- odkazy, třeba "Texy":https://texy.deegee.dev,
+- všechny typy seznamů, odrážkové, číslované, římské, abecední i definiční,
+- citace,
+- bloky kódu, třeba ukázka PHP nebo JavaScriptu.
+
+Host naopak nemůže nadpisy, tabulky, obrázky ani surové HTML. To není chyba, to je politika: komentář je obsah návštěvníka a web mu dává přesně tolik, kolik je bezpečné. Dokud komentář čeká na schválení, odkazy v něm nejsou klikatelné, aby neschválený komentář nezískal spamový odkaz.
+
+Guest text delší než 16 KiB se místo vykreslení vypíše escapovaně jako prostý text. Na běžný komentář je to víc než dost.
+
+### Zkuste si to
+
+Napište pod tento článek komentář. Zkuste třeba:
+
+```
+/--code php
+echo "Ahoj z komentáře";
+\--
+```
+
+nebo seznam, citaci a odkaz. V náhledu editoru uvidíte výsledek ještě před odesláním, přesně podle guest politiky. Takhle prostě to funguje a takhle jednoduše se to píše.

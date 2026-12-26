@@ -1,0 +1,29 @@
+Texy není novinka, která by se vezla na vlně Markdownu. Vzniklo dřív, než se o Markdownu skoro vědělo, a vzniklo z prosté potřeby: psát texty pro web jako text, ne jako HTML.
+
+### Rok 2004: blog a psaní bez značek
+
+David Grudl vytvořil Texy v roce 2004 jako jeden z prvních markup procesorů pro PHP, původně pro PHP 4. Ve stejném roce spustil blog La Trine. Kdo tehdy psal na web, psal buď rovnou HTML, nebo se pral s editorem, který z textu dělal nečitelnou polévku značek. Texy nabídlo třetí cestu: autor píše čitelný prostý text, značky v něm jen naznačují strukturu, a knihovna z něj vyrobí validní HTML.
+
+Začátkem roku 2005 Texy vyšlo jako Davidův vůbec první open-source projekt, knihovna usnadňující psaní a formátování textů pro web. Ujala se rychle, od blogů až po velké e-shopy.
+
+### Typografie jako samozřejmost
+
+David před programováním sázel noviny a dělal DTP grafiku, a na Texy je to vidět. Text po průchodu Texy vypadá, jako by ho vysázel typograf: správné české uvozovky, pomlčky místo spojovníků, pevné mezery za jednopísmennými předložkami, dělení dlouhých slov podle slabik. Autor píše znaky, které má na klávesnici, a typografii dodá stroj.
+
+To je rozdíl, který Markdown dodnes nedohnal. Markdown řeší strukturu, Texy řeší strukturu i sazbu.
+
+### Bezpečný text od cizích lidí
+
+Druhá věc, kterou Texy umělo od začátku, je bezpečné zpracování cizího obsahu. Komentáře, fóra, uživatelské texty: formátování ano, nebezpečné HTML a skripty ne. Přesně na tom stojí i tento web. Host v komentáři píše Texy pod guest profilem a WP Texy! hlídá, aby z jeho textu nevzniklo nic, co nemá.
+
+### Dvacet let a pořád živé
+
+Texy prošlo cestu od PHP 4 po PHP 8 a pořád se aktivně vyvíjí. Verze 4 z něj udělala motor: text se nejdřív rozparsuje do stromu dokumentu a teprve z něj vzniká HTML, prostý text, nebo zpět zdroj. Na stejném jádru běží i Markdown, takže Texy dnes umí obojí.
+
+WP Texy! na tomto webu obsahuje Texy 4.0.1. Když tu čtete článek, čtete výsledek dvaceti let vývoje nástroje, který vznikl proto, aby se na web psalo jako člověk, ne jako HTML parser.
+
+### Zdroje
+
+- "David Grudl o sobě a o Texy":https://davidgrudl.com/cs
+- "Texy, domovská stránka":https://texy.deegee.dev
+- "Historie Texy na texy.nette.org":https://texy.nette.org/cs/
