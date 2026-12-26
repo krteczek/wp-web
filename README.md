@@ -24,6 +24,7 @@ README a dokumentaci pluginů, sem nepatří.
 
 ```
 content/    Texy zdroje stránek a článků, jeden soubor = jeden text
+INSTALACE.md checklist instalace produkčního webu krok za krokem
 README.md   tento soubor
 ```
 
