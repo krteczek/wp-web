@@ -7,14 +7,19 @@ Proto je na této stránce konfigurace, se kterou web právě běží. Není to 
 - verze WordPressu, PHP, WP Texy!, WP Texyla a přibalené Texy,
 - aktivní téma webu,
 - nastavení WP Texy!: pro které typy obsahu Texy platí, zda jsou zapnuté komentáře a popisy termínů, nejvyšší úroveň nadpisů, typografie, dělení slov a délka úryvku,
-- profily guest, author a trusted, tedy co který profil smí,
-- téma a jazyk editoru WP Texyla.
+- syntaxi, kterou smí použít host v komentáři, tedy guest profil.
 
 Hodnoty jsou uvedené pod stejnými názvy, jaké uvidíte v administraci WordPressu v *Nastavení → WP Texy!*, aby šly nastavit jedna ku jedné.
 
+### Aktuální hodnoty
+
+/--html
+[wp_texy_config]
+\--
+
 ### Totéž strojově
 
-Stejná konfigurace je k dispozici i jako "JSON soubor ke stažení":/nastaveni.json, generovaný ze stejného zdroje jako tato stránka. Hodí se na porovnání s vlastní instalací bez opisování.
+Stejná konfigurace je k dispozici i jako "JSON soubor ke stažení":/wp-json/wp-texy-config/v1/config, generovaný ze stejného zdroje jako tato stránka. Hodí se na porovnání s vlastní instalací bez opisování.
 
 ### Jak reprodukovat článek
 

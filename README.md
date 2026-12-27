@@ -28,10 +28,11 @@ INSTALACE.md checklist instalace produkčního webu krok za krokem
 README.md   tento soubor
 ```
 
-Další věci (téma, mu-plugin pro stránku Nastavení a JSON) sem přibudou,
-až o nich bude rozhodnuto. Kód webu se nasazuje git pull-em na hosting,
-WordPress a pluginy se aktualizují z administrace, později
-z WordPress.org.
+Živý výpis hodnot na stránce Nastavení a JSON zajišťuje samostatný
+plugin WP Texy Config (krteczek/wp-texy-config, veřejný, ale
+nepropagovaný) přes shortcode `[wp_texy_config]` a adresu
+`/wp-json/wp-texy-config/v1/config`. WordPress a pluginy se
+aktualizují z administrace, později z WordPress.org.
 
 ## První texty
 
@@ -54,8 +55,5 @@ a WP Texyla 0.1.0. Vnitřní odkazy míří na navržené slugy výše.
 
 - Zda texty zůstanou v `content/`, nebo přibude dělení na stránky
   a články.
-- Stránka Nastavení: text předpokládá živě generovaný výpis hodnot
-  a JSON na `/nastaveni.json`. Tvar adresy i mechanismus (téma vs.
-  mu-plugin) zatím nejsou rozhodnuté.
 - Tvar odkazu z článku na jeho zdrojový text tady v Gitu.
 - Jazyky webu (zatím jen česky), téma a načasování založení subdomény.

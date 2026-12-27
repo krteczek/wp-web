@@ -88,10 +88,11 @@ a slug podle tabulky v README:
       stránce povolené.
 - [ ] Proč Texy vzniklo (`/proc-texy-vzniklo/`)
       z `content/proc-texy-vzniklo.txt`.
-- [ ] Nastavení (`/nastaveni/`) z `content/nastaveni.txt`. Živý
-      výpis hodnot a `/nastaveni.json` zatím nemají rozhodnutý
-      mechanismus (téma vs. mu-plugin), stránku publikovat až
-      s ním, jinak text slibuje něco, co tam není.
+- [ ] Nastavení (`/nastaveni/`) z `content/nastaveni.txt`.
+      Živý výpis hodnot a JSON zajišťuje plugin WP Texy Config:
+      nainstalovat ZIP, aktivovat a v Nastavení → WP Texy Config
+      vědomě zapnout zveřejnění. Shortcode je v textu stránky
+      v `/--html` bloku, aby ho Texy nesežrala jako odkaz.
 - [ ] Menu: WP Texy!, WP Texyla, Ukázka, Proč Texy vzniklo,
       Nastavení.
 - [ ] Proklikat všechny vnitřní odkazy v textech, slugy musí sedět.
@@ -118,6 +119,5 @@ a slug podle tabulky v README:
   vlastní čistá).
 - Konkrétní téma webu.
 - Antispam a míra moderace guest komentářů.
-- Mechanismus stránky Nastavení a adresy `/nastaveni.json`.
 - Tvar odkazu z článku na jeho zdrojový text v tomto repu.
 - Jazyky webu (zatím jen česky).
